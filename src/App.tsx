@@ -1,6 +1,7 @@
 import { Menu, Search } from 'lucide-react';
 import { useCallback, useMemo, useState } from 'react';
-import { toast } from 'sonner';
+import { toast, Toaster } from 'sonner';
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -61,6 +62,7 @@ export default function App() {
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [zipBusy, setZipBusy] = useState(false);
   const [tourOpen, setTourOpen] = useState(false);
+  const [aboutOpen, setAboutOpen] = useState(false);
   const [tourCompleted, setTourCompleted] = useState<boolean>(() => {
     try {
       return localStorage.getItem('zerorapid_tour_completed') === 'true';
@@ -219,8 +221,15 @@ export default function App() {
               onClick={() => navToSection('assets', 'all')}
               className="h-10 shrink-0 gap-2 whitespace-nowrap rounded-full px-2 font-display text-lg font-bold tracking-tight text-[#1D1D1F] hover:bg-black/[0.04]"
             >
-              <AnimatedZeroLogoIcon className="h-6 w-6 shrink-0 text-[#1D1D1F]" />
-              <span>ZeroAssets</span>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 120" fill="none" className="h-8 w-auto shrink-0">
+                <defs><style>{`@import url('https://fonts.googleapis.com/css2?family=Geist+Pixel:wght@400;500;600;700&display=swap');`}</style></defs>
+                <g transform="translate(28, 30)">
+                  <g transform="translate(0.00, 0.00) scale(2.5000)" color="#E50606"><path fill="currentColor" d="M4 13h8v6h2v2h-2v2h-2v-8H2v-4h2zm12 6h-2v-2h2zm2-2h-2v-2h2zm2-2h-2v-2h2zm-6-6h8v4h-2v-2h-8V5h-2V3h2V1h2zm-8 2H4V9h2zm2-2H6V7h2zm2-2H8V5h2z"/></g>
+                </g>
+                <text x="108" y="78" textAnchor="start" fontFamily="'Geist Pixel', monospace" fontSize="54" fontWeight="700" letterSpacing="-1.2">
+                  <tspan fill="#09090B">Zero</tspan><tspan fill="#E50606"> Assets</tspan>
+                </text>
+              </svg>
             </Button>
           </div>
 
@@ -448,6 +457,41 @@ export default function App() {
             )
           }
         />
+
+        <footer className="no-print border-t border-black/[0.06] bg-white/80 py-4 text-center">
+          <button
+            type="button"
+            onClick={() => setAboutOpen(true)}
+            className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium text-[#6E6E73] transition-colors hover:bg-black/[0.04] hover:text-[#1D1D1F] cursor-pointer"
+          >
+            <span>Developed by</span>
+            <span className="font-bold tracking-wider text-[#1D1D1F]">ZERORAPID</span>
+          </button>
+        </footer>
+
+        <Dialog open={aboutOpen} onOpenChange={setAboutOpen}>
+          <DialogContent className="sm:max-w-md">
+            <DialogHeader>
+              <DialogTitle className="text-base font-bold tracking-tight">
+                ZeroAssets · Internal Brand Vault
+              </DialogTitle>
+              <DialogDescription className="text-xs text-[#6E6E73]">
+                Developed by ZERORAPID
+              </DialogDescription>
+            </DialogHeader>
+            <div className="space-y-3 text-xs leading-relaxed text-[#48484A]">
+              <p>
+                <strong>ZeroAssets</strong> is built purely for the internal{' '}
+                <strong>ZeroRapid</strong> team to store, preview, and export official brand
+                marks, typography, color palettes, and design tokens.
+              </p>
+              <p>
+                All assets run locally in your browser with zero external tracking, ensuring fast
+                and consistent delivery across ZeroRapid products and client campaigns.
+              </p>
+            </div>
+          </DialogContent>
+        </Dialog>
 
         <Toaster position="bottom-right" />
       </div>
