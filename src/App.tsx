@@ -221,7 +221,7 @@ export default function App() {
               onClick={() => navToSection('assets', 'all')}
               className="h-10 shrink-0 gap-2 whitespace-nowrap rounded-full px-2 font-display text-lg font-bold tracking-tight text-[#1D1D1F] hover:bg-black/[0.04]"
             >
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 120" fill="none" className="h-8 w-auto shrink-0">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 120" fill="none" className="h-11 sm:h-12 w-auto shrink-0">
                 <defs><style>{`@import url('https://fonts.googleapis.com/css2?family=Geist+Pixel:wght@400;500;600;700&display=swap');`}</style></defs>
                 <g transform="translate(28, 30)">
                   <g transform="translate(0.00, 0.00) scale(2.5000)" color="#E50606"><path fill="currentColor" d="M4 13h8v6h2v2h-2v2h-2v-8H2v-4h2zm12 6h-2v-2h2zm2-2h-2v-2h2zm2-2h-2v-2h2zm-6-6h8v4h-2v-2h-8V5h-2V3h2V1h2zm-8 2H4V9h2zm2-2H6V7h2zm2-2H8V5h2z"/></g>
